@@ -1,0 +1,22 @@
+PANDUAN AKTIVASI FITUR PEMILIK - VINA & DANDI
+
+PENTING: ZIP ini adalah versi tambahan. Tampilan undangan, foto, musik, RSVP WhatsApp dan isi lama dipertahankan. Fitur edit online memerlukan konfigurasi Supabase sebelum diterbitkan.
+
+1. Buat proyek di https://supabase.com/ lalu buka Authentication > Users.
+2. Tambahkan akun pemilik menggunakan email dan kata sandi milik pemilik undangan. Matikan pendaftaran publik (Authentication > Providers > Email > Allow new users to sign up OFF) setelah akun dibuat.
+3. Salin User UID akun pemilik.
+4. Buka SQL Editor, jalankan isi file supabase_setup.sql setelah mengganti GANTI_DENGAN_USER_UID_PEMILIK dengan UID tadi.
+5. Buka Project Settings > API. Salin Project URL dan anon/public key.
+6. Buka file HTML dengan editor teks. Cari GANTI_DENGAN_SUPABASE_PROJECT_URL dan GANTI_DENGAN_SUPABASE_ANON_KEY, lalu ganti masing-masing dengan nilai dari Supabase. Jangan pernah memasukkan service_role key.
+7. Simpan index.html, unggah folder/isi ZIP ke Netlify untuk memperbarui situs yang sudah ada.
+8. Di halaman undangan, pemilik login dari panel bawah. Setelah login, sentuh tulisan untuk mengedit atau pilih GANTI FOTO / VIDEO. Tekan SIMPAN PERUBAHAN ONLINE.
+
+KEAMANAN
+- Hak edit dan unggah dibatasi oleh Row Level Security ke User UID pemilik yang ditetapkan di SQL.
+- Pengunjung dapat membaca konten dan media, tetapi tidak dapat mengubahnya.
+- Jangan bagikan email/kata sandi pemilik.
+
+CATATAN
+- Video maksimal 50 MB per file pada pengaturan bucket awal.
+- Efek visual/animasi desain asli tetap dipertahankan. Penggantian media dapat berupa foto atau video.
+- Fitur komentar/RSVP lama tetap mengikuti sistem yang sudah ada di file sumber.
